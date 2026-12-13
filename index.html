@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="theme-color" content="#FFB6C1" />
+<title>Ali 💙🩷 Gloria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<div class="hearts" id="hearts"></div>
+
+<!-- ===== HOME ===== -->
+<main id="home" class="page active">
+  <header class="hero">
+    <div class="title-row">
+      <span class="name blue">Ali</span>
+      <span class="plane">✈️</span>
+      <span class="name pink">Gloria</span>
+    </div>
+    <p class="subtitle">Tsing Yi 🇭🇰 &nbsp;•&nbsp; Alcala 🇵🇭</p>
+    <p class="tag" id="daysTag">💗 Loading our days…</p>
+  </header>
+
+  <!-- Clocks -->
+  <section class="card clocks">
+    <div class="clock">
+      <div class="city">Ali 💙</div>
+      <div class="time" id="timeHK">--:--</div>
+      <div class="meta" id="dateHK">Hong Kong</div>
+    </div>
+    <div class="heart-bridge">💗</div>
+    <div class="clock">
+      <div class="city">Gloria 🩷</div>
+      <div class="time" id="timePH">--:--</div>
+      <div class="meta" id="datePH">Philippines</div>
+    </div>
+  </section>
+
+  <!-- Distance -->
+  <section class="card distance">
+    <div class="dist-num">~1,078 km</div>
+    <div class="dist-sub">apart in distance,<br/><b>0 hearts</b> apart 💗</div>
+    <div class="path">
+      <span class="dot blue-dot"></span>
+      <span class="line"></span>
+      <span class="plane-mini">✈️</span>
+      <span class="line"></span>
+      <span class="dot pink-dot"></span>
+    </div>
+  </section>
+
+  <!-- Countdowns -->
+  <section class="card countdowns">
+    <h3>⏳ Countdowns</h3>
+    <div class="cd-grid" id="cdGrid"></div>
+  </section>
+
+  <!-- Daily Note -->
+  <section class="card note">
+    <h3>💌 A note for you today</h3>
+    <p id="dailyNote">…</p>
+    <button class="btn-soft" onclick="newNote()">Another one 💗</button>
+  </section>
+
+  <!-- Mood check-in -->
+  <section class="card mood">
+    <h3>How are you feeling, Gloria? 🥺</h3>
+    <div class="moods">
+      <button onclick="mood('happy')">😊<span>Happy</span></button>
+      <button onclick="mood('love')">🥰<span>Loved</span></button>
+      <button onclick="mood('miss')">🥲<span>Miss you</span></button>
+      <button onclick="mood('sad')">😢<span>Sad</span></button>
+      <button onclick="mood('tired')">😴<span>Tired</span></button>
+    </div>
+    <p class="mood-reply" id="moodReply"></p>
+  </section>
+
+  <!-- About Ali -->
+  <section class="card about-ali">
+    <h3>💙 Know About Ali</h3>
+    <p class="tiny">Little things about me, Gloria 🩷</p>
+    <ul class="fact-list" id="aliFacts"></ul>
+    <div class="add-row">
+      <input id="aliInput" placeholder="Add something new about Ali…" maxlength="140"/>
+      <button class="btn-soft" onclick="addAliFact()">+ Add</button>
+    </div>
+    <p class="hint">💡 Tip: add one new thing every day 💗</p>
+  </section>
+
+  <!-- Get to know Gloria -->
+  <section class="card about-gloria">
+    <h3>🩷 Get to Know Gloria</h3>
+    <p class="tiny">Things you want Ali to know — or things Ali wants to learn about you 💙</p>
+    <ul class="fact-list" id="gloriaFacts"></ul>
+    <div class="add-row">
+      <input id="gloriaInput" placeholder="Something about Gloria…" maxlength="140"/>
+      <button class="btn-soft pink" onclick="addGloriaFact()">+ Add</button>
+    </div>
+    <p class="hint">✨ Ali's wishlist: your favorite food, your dream date, lambing words… 🥰</p>
+  </section>
+
+  <!-- Buttons to other pages -->
+  <section class="actions">
+    <button class="big-btn pink-btn" onclick="go('envelopes')">
+      💌 <b>Buksan Mo</b><br/><small>Open-when letters</small>
+    </button>
+    <button class="big-btn blue-btn" onclick="go('story')">
+      📖 <b>Our Story</b><br/><small>when you feel sad</small>
+    </button>
+    <button class="big-btn soft-btn" onclick="go('jar')">
+      🫙 <b>Memory Jar</b><br/><small>coming soon 💗</small>
+    </button>
+    <button class="big-btn moon-btn" onclick="go('night')">
+      🌙 <b>Goodnight</b><br/><small>same moon, different window</small>
+    </button>
+  </section>
+
+  <footer class="footer">made with 💗 by Ali, for Gloria</footer>
+</main>
+
+<!-- ===== OPEN WHEN ===== -->
+<section id="envelopes" class="page">
+  <button class="back" onclick="go('home')">← Balik</button>
+  <h2 class="page-title">💌 Buksan Mo Kapag…</h2>
+  <p class="page-sub">Pindutin ang sobre, Gloria 🩷</p>
+  <div class="envelope-grid" id="envGrid"></div>
+</section>
+
+<!-- Letter viewer -->
+<div id="letterOverlay" class="overlay" onclick="closeLetter(event)">
+  <div class="letter" onclick="event.stopPropagation()">
+    <button class="close" onclick="closeLetter()">✕</button>
+    <h3 id="letterTitle">—</h3>
+    <p id="letterBody">—</p>
+    <div class="letter-sign">— Ali 💙</div>
+  </div>
+</div>
+
+<!-- ===== STORY ===== -->
+<section id="story" class="page">
+  <button class="back" onclick="go('home')">← Back</button>
+  <h2 class="page-title">📖 Our Little Story</h2>
+  <div class="storybook">
+    <div class="book-page" id="bookPage">
+      <div class="book-art" id="bookArt">💙🩷</div>
+      <p id="bookText">…</p>
+      <div class="book-nav">
+        <button onclick="turnPage(-1)">◀</button>
+        <span id="pageNum">1 / 1</span>
+        <button onclick="turnPage(1)">▶</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MEMORY JAR (WIP) ===== -->
+<section id="jar" class="page">
+  <button class="back" onclick="go('home')">← Back</button>
+  <h2 class="page-title">🫙 Our Memory Jar</h2>
+  <div class="wip-card">
+    <div class="wip-jar">🫙</div>
+    <h3>Work in Progress 💗</h3>
+    <p>
+      Our memory jar is still empty, Gloria —<br/>
+      we're just getting started 🩷<br/><br/>
+      Every call, every laugh, every "miss you" —<br/>
+      Ali is saving them all here for us.
+    </p>
+    <p class="wip-small">Soon, Gloria. Soon this jar will overflow. 💙✨</p>
+  </div>
+</section>
+
+<!-- ===== GOODNIGHT ===== -->
+<section id="night" class="page night-page">
+  <button class="back" onclick="go('home')">← Back</button>
+  <h2 class="page-title">🌙 Goodnight, Gloria</h2>
+  <div class="moon">🌙</div>
+  <p class="night-text">
+    Same moon, different window.<br/>
+    Kahit malayo, iisa lang ang buwan natin 💗
+  </p>
+  <div class="breathe">
+    <div class="breathe-circle"></div>
+    <p class="breathe-text">breathe in… breathe out…</p>
+  </div>
+  <p class="lullaby">Close your eyes, Gloria. Ali is thinking of you. 💙🩷</p>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
